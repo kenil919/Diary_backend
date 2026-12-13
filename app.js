@@ -1,9 +1,15 @@
-
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const helmet = require('helmet');
 const app = express();
+
+const authRoutes = require('./routes/authRoutes');
+const calendarRoutes = require('./routes/calendarRoutes');
+const checklistRoutes = require('./routes/checklistRoutes');
+const diaryRoutes = require('./routes/diaryRoutes');
+const listRoutes = require('./routes/listRoutes');
+const noteRoutes = require('./routes/noteRoutes');
 
 
 const allowedOrigins = [
@@ -33,5 +39,12 @@ app.use(helmet({
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+app.use('/api/auth', authRoutes);
+app.use('/api/calendar', calendarRoutes);
+app.use('/api/checklists', checklistRoutes);
+app.use('/api/diary', diaryRoutes);
+app.use('/api/lists', listRoutes);
+app.use('/api/notes', noteRoutes);
 
 module.exports = app;
