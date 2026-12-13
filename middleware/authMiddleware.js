@@ -2,7 +2,9 @@ const jwt =  require('jsonwebtoken');
 
 const authMiddleware = (req, res, next) => {
     try{
-        const token = req.cookies.diary_token;
+        const authHeader = req.headers.authorization;
+        const headerToken = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+        const token = headerToken || req.cookies?.diary_token;
 
         if(!token){
             return res.status(401).json({
