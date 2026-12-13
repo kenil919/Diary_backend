@@ -6,11 +6,6 @@ const cookieParser = require('cookie-parser');
 
 const app = express();
 
-const app = require('./app');
-
-console.log('App:', app);
-console.log('App type:', typeof app);
-console.log('App listen:', typeof app.listen);
 
 const allowedOrigins = [
     'http://localhost:4200',
